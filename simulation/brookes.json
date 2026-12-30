@@ -1,0 +1,73 @@
+{
+ "source": "Description of the slave ship Brookes, transcript of the print, https://en.wikisource.org/wiki/Abstract_of_the_evidence_for_the_abolition_of_the_slave-trade_(1791)/Chapter_3",
+ "brookes": [
+  {
+   "person": "Man",
+   "length_m": 1.829,
+   "width_m": 0.406,
+   "area_m2": 0.743
+  },
+  {
+   "person": "Woman",
+   "length_m": 1.778,
+   "width_m": 0.406,
+   "area_m2": 0.723
+  },
+  {
+   "person": "Boy",
+   "length_m": 1.524,
+   "width_m": 0.356,
+   "area_m2": 0.542
+  }
+ ],
+ "elmina": [
+  {
+   "reading": "Middle room size, 143 m²",
+   "people": 300,
+   "area_m2": 0.475,
+   "length_at_that_width_m": 1.169
+  },
+  {
+   "reading": "Middle room size, 143 m²",
+   "people": 400,
+   "area_m2": 0.356,
+   "length_at_that_width_m": 0.877
+  },
+  {
+   "reading": "Middle room size, 143 m²",
+   "people": 500,
+   "area_m2": 0.285,
+   "length_at_that_width_m": 0.701
+  },
+  {
+   "reading": "Middle room size, 143 m²",
+   "people": 1000,
+   "area_m2": 0.143,
+   "length_at_that_width_m": 0.351
+  },
+  {
+   "reading": "Largest room size, 246 m²",
+   "people": 300,
+   "area_m2": 0.82,
+   "length_at_that_width_m": 2.019
+  },
+  {
+   "reading": "Largest room size, 246 m²",
+   "people": 400,
+   "area_m2": 0.615,
+   "length_at_that_width_m": 1.514
+  },
+  {
+   "reading": "Largest room size, 246 m²",
+   "people": 500,
+   "area_m2": 0.492,
+   "length_at_that_width_m": 1.211
+  },
+  {
+   "reading": "Largest room size, 246 m²",
+   "people": 1000,
+   "area_m2": 0.246,
+   "length_at_that_width_m": 0.606
+  }
+ ]
+}
