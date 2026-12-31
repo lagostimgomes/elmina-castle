@@ -57,6 +57,8 @@ No protected plan, survey image or photograph is copied into this repository; fo
 | Doors: arched, two plank leaves opening inward | | shape R, hinges I; one cell door in a photograph has a single leaf with air holes, opening outward | P |
 | Gate of No Return: line of the passage through the outer wall | | I; the inner door is M | T |
 | Roof terrace beside the round tower: how it was reached | not reachable in the model | none found | |
+| Sun in the 3D view: path for latitude 5.08° north in late March, castle turned by its long walls (compass direction 132°) | | direction M, day chosen | O |
+| Lamps, torches, lit windows, the full moon, fires between the houses, moving canoes and their crews in the 3D view | | I | none found |
 | Lettering, ornamental gate | from Paa Joe's sculpture | artistic choice, not a record | |
 
 ## Where the sources differ

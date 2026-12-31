@@ -122,6 +122,8 @@ float lump(vec3 w, float px){ return sF(w * 14.) * .0075 + sN(w * 60.) * .0016 *
   return material;
 }
 
+const SEA = { time: { value: 0 }, shine: { value: null }, glow: { value: null }, sun: { value: null } };   // filled by day.js
+export { SEA as sea };
 // Sand, grass and water round the castle, after land() and water() in elmina/render.py. Seen from afar, so colour only.
 const noise = `
 varying vec3 vPlace; varying float vDepth;
@@ -133,10 +135,11 @@ float lF(vec3 q){ return lN(q) * .52 + lN(q * 2.03 + 3.7) * .27 + lN(q * 4.1 + 9
 export const wear = { value: .92 };                                      // 0 for the bare castle: the paths belong to the furnishings
 export function addLand(material, sea, water, worn) {                     // sea: level in model units
   material.onBeforeCompile = s => {
-    if (!water) { s.uniforms.worn = { value: worn }; s.uniforms.wear = wear; }
+    if (water) Object.assign(s.uniforms, { seaTime: SEA.time, seaShine: SEA.shine, seaGlow: SEA.glow, seaSun: SEA.sun });
+    else { s.uniforms.worn = { value: worn }; s.uniforms.wear = wear; }
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vPlace; varying float vDepth;' + (water ? '\nattribute float depth;' : ''))
       .replace('#include <project_vertex>', `#include <project_vertex>\nvPlace = (modelMatrix * vec4(transformed, 1.)).xyz; vDepth = ${water ? 'depth' : '0.'};`);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + noise + (water ? '' : 'uniform sampler2D worn; uniform float wear;\n')).replace('#include <color_fragment>', water ? `
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + noise + (water ? 'uniform float seaTime; uniform vec3 seaShine, seaGlow, seaSun;\n' : 'uniform sampler2D worn; uniform float wear;\n')).replace('#include <color_fragment>', water ? `
 { float d = clamp(vDepth / 5., 0., 1.), fine = 1. - smoothstep(30., 90., length(vPlace - cameraPosition));
   vec3 c = d < .35 ? mix(vec3(.20, .24, .16), vec3(.045, .15, .145), d / .35) : mix(vec3(.045, .15, .145), vec3(.012, .060, .085), (d - .35) / .65);
   float open = clamp(smoothstep(7.9, 11.1, vPlace.x) + smoothstep(8.9, 12.6, -vPlace.z), 0., 1.);
@@ -153,6 +156,21 @@ export function addLand(material, sea, water, worn) {                     // sea
   c *= .82 + .36 * mix(.5, lF(vPlace * 9.), near) ;
   diffuseColor.rgb = c * mix(.62, 1., smoothstep(.0, .5, (vPlace.y - ${f(sea)}) * 7.)); }`);
   };
+  if (water) {
+    const first = material.onBeforeCompile;
+    material.onBeforeCompile = s => {
+      first(s);
+      s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+{ vec3 e = cameraPosition - vPlace; float far = length(e), fine = 1. - smoothstep(12., 60., far);        // small waves, moving
+  vec3 a = vPlace * vec3(5.5, 1., 8.) + vec3(seaTime * .35, 0., seaTime * .22), b = vPlace * vec3(13., 1., 10.) - vec3(seaTime * .5, 0., -seaTime * .3);
+  vec2 g = vec2(lN(a) - lN(a + vec3(.4, 0., 0.)), lN(a) - lN(a + vec3(0., 0., .4))) + .6 * vec2(lN(b) - lN(b + vec3(.4, 0., 0.)), lN(b) - lN(b + vec3(0., 0., .4)));
+  vec3 up = normalize(vec3(g.x * (.10 + .30 * fine), 1., g.y * (.10 + .30 * fine)));
+  normal = normalize((viewMatrix * vec4(up, 0.)).xyz);
+  e /= far; float slant = pow(1. - abs(dot(e, up)), 3.);
+  float side = max(dot(normalize(-e.xz), normalize(seaSun.xz + 1e-5)), 0.);
+  totalEmissiveRadiance += mix(seaShine, seaGlow, side * side) * (.10 + .75 * slant); }`);
+    };
+  }
   material.customProgramCacheKey = () => water ? 'water' : 'land';
   return material;
 }

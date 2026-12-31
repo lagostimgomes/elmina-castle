@@ -22,8 +22,9 @@ button[aria-pressed=true]{background:var(--ox);border-color:var(--ox);color:#fff
 button:hover,select:hover{border-color:var(--ink)}
 :focus-visible{outline:3px solid var(--ox);outline-offset:2px}
 #hint{flex:1 1 14rem;margin:0;color:#5b5b63}
-#fold{display:none}#bar.few>:not(#fold):not(#hint):not(#place){display:none}
-@media(max-width:40rem){#fold{display:block}#top p{display:none}h1{font-size:1rem;margin:0}.panel{padding:.5rem .7rem}#top{max-width:none;right:0}#bar{display:grid;grid-template-columns:1fr 1fr;gap:.35rem}#bar button,#bar select{padding:.3rem .5rem;font-size:.86rem;min-width:0}#hint{grid-column:1/-1;font-size:.86rem}}
+#day{display:flex;align-items:center;gap:.6rem}#hour{width:11rem;accent-color:var(--ox);height:2.75rem;margin:0;cursor:pointer}#time{min-width:4.6rem;font-variant-numeric:tabular-nums;font-weight:500}
+[hidden]{display:none!important}#fold{display:none}#bar.few>:not(#fold):not(#hint):not(#place):not(#day){display:none}
+@media(max-width:40rem){#fold{display:block}#top p{display:none}h1{font-size:1rem;margin:0}.panel{padding:.5rem .7rem}#top{max-width:none;right:0}#bar{display:grid;grid-template-columns:1fr 1fr;gap:.35rem}#bar button,#bar select{padding:.3rem .5rem;font-size:.86rem;min-width:0}#day{grid-column:1/-1}#day button{flex:none}#hour{flex:1;width:0}#hint{grid-column:1/-1;font-size:.86rem}}
 </style>
 <script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
 </head>
@@ -43,6 +44,7 @@ button:hover,select:hover{border-color:var(--ink)}
 <button id="lift">Raise the drawbridges</button>
 <button id="past" disabled>Show the 1770s</button>
 <button id="people" aria-pressed="false">Show people at life size</button>
+<div id="day"><button id="pass" aria-pressed="false">Let a day pass</button><input id="hour" type="range" min="5" max="29" step="0.05" value="15" aria-label="Time of day"><output id="time" for="hour">3:00 pm</output></div>
 <button id="fold" aria-expanded="true">Fewer buttons</button>
 <p id="hint" role="status">Loading the castle…</p>
 </div>
@@ -50,7 +52,8 @@ button:hover,select:hover{border-color:var(--ink)}
 import * as T from 'three';
 import { OrbitControls } from './OrbitControls.js';
 import { GLTFLoader } from './GLTFLoader.js';
-import { addStone, addGround, addLand, wear, CASTLE, GROUND } from './relief.js';
+import { addStone, addGround, addLand, wear, CASTLE, GROUND } from './relief.js?2';
+import { makeDay } from './day.js';
 const $ = id => document.getElementById(id), K = 1 / 7, X0 = -74, Y0 = -37, C = .25, EYE = 1.6;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PLACES = {
@@ -64,11 +67,11 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = T.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate = false;
 const scene = new T.Scene();
-scene.background = new T.Color(0xc3d0d8);
 scene.fog = new T.Fog(0xc3d0d8, 50, 230);
 const cam = new T.PerspectiveCamera(50, 1, .008, 260);
 cam.rotation.order = 'YXZ';
-scene.add(new T.HemisphereLight(0xe6edf5, 0x8d7f70, 1.7));
+const hemi = new T.HemisphereLight(0xe6edf5, 0x8d7f70, 1.7);
+scene.add(hemi);
 const sun = new T.DirectionalLight(0xfff0d8, 3.2);
 sun.position.set(-9, 13, 10);
 sun.castShadow = true;
@@ -84,6 +87,23 @@ orbit.maxDistance = 60;
 cam.position.set(-4, 7.5, 13);
 orbit.target.copy(v(8, 4, 3));
 
+const day = makeDay({ scene, cam, sun, hemi, calm, few: matchMedia('(pointer: coarse)').matches });
+let lit = [], mine = new Set(), passing = false, told = false, waited = 0;
+function clockAt(t, fromSlider) {                                   // the sun, the lamps, and shutters that open where a window is lit
+  const was = day.here.night > .5;
+  if (day.set(t)) { if (performance.now() - waited > 90 || !passing) { dirty = true; waited = performance.now(); } else late = true; }
+  const h = day.here.hour, half = Math.floor(h * 12) * 5, night = day.here.night > .5;
+  $('time').textContent = `${(Math.floor(half / 60) + 11) % 12 + 1}:${String(half % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
+  if (!fromSlider) $('hour').value = h < 5 ? h + 24 : h;
+  if (night !== was) {
+    for (const l of lit) if (night ? !l.want : mine.has(l)) { swing(l, night); night ? mine.add(l) : mine.delete(l); }
+    if (night && !told && !crowd?.visible) { told = true; hint('The fires burn in the kitchen and at the hearths of the town. Lamps, torches and lit windows are imagined.'); }
+  }
+}
+let late = false;
+function pass(on) { passing = on; $('pass').setAttribute('aria-pressed', on); $('pass').textContent = on ? 'Stop the clock' : 'Let a day pass'; dirty = dirty || late; late = false; }
+$('pass').onclick = () => pass(!passing);
+$('hour').oninput = e => { pass(false); clockAt(+e.target.value, true); };
 let cells = new Map(), leaves = [], bridges = [], solid = [], walking = false, me = null, path = [], yaw = 0, pitch = 0, dirty = true, clock = new T.Clock();
 const key = (i, j) => i * 1000 + j;
 const DIR = [[1, 0], [-1, 0], [0, 1], [0, -1]];
@@ -205,6 +225,7 @@ new GLTFLoader().load('elmina.glb', async g => {
     l.mate = mate;
   }
   for (const l of leaves) l.at = l.mate ? l.hinge.clone().add(l.mate.hinge).multiplyScalar(.5) : l.hinge;
+  lit = day.windows(leaves);
   $('place').add(new Option('Go to a place', ''));
   for (const n in PLACES) $('place').add(new Option(n));
 
@@ -219,7 +240,7 @@ new GLTFLoader().load('elmina.glb', async g => {
   const ask = /^#people(?:=(300|400|500))?/.exec(location.hash);
   if (ask) { wanted = ask[1] || wanted; showPeople(true); }
   load1770s();
-  window.castle = { taken, furnish, leaves, bridges, cells, go, route, nearest, get me() { return me; }, cam };
+  window.castle = { clockAt, pass, renderer, day, orbit, taken, furnish, leaves, bridges, cells, go, route, nearest, get me() { return me; }, cam };
   if (location.hash === '#walk') go('Outside the entrance');
 }, e => hint(`Loading the castle… ${(e.loaded / 1e6).toFixed(1)} MB`), () => hint('The castle could not be loaded. Reload the page to try again.'));
 
@@ -307,6 +328,8 @@ function load1770s() {
         if (Math.abs(c.z - p.y / K) < 1 && along > -1.7 && along < .8 && off < .75) full.add(c);
       }
     });
+    day.furnishings(g.scene, past, things);
+    clockAt(day.here.hour);
     scene.add(past);
     $('past').disabled = false;
     $('past').onclick = () => { furnish(!past.visible); hint(past.visible ? 'Click a cannon, a boat, a house, a person or the flag to read what is known about it.' : 'The building alone.'); };
@@ -335,6 +358,8 @@ async function showPeople(on) {                                    // web/room.j
     scene.add(crowd);
   }
   if (crowd) crowd.visible = on;
+  if (on) { pass(false); clockAt(15); }
+  $('day').hidden = on;
   dirty = true;
   $('people').setAttribute('aria-pressed', on);
   $('people').textContent = on ? 'Hide the people' : 'Show people at life size';
@@ -356,7 +381,7 @@ renderer.domElement.addEventListener('pointerup', e => {
   down = null;
   if (!d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6 || !leaves.length) return;
   ray.setFromCamera(new T.Vector2(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2), cam);
-  const hit = ray.intersectObjects(solid.filter(o => o.visible), false)[0], thing = past?.visible && ray.intersectObjects(things, false)[0];
+  const hit = ray.intersectObjects(solid.filter(o => o.visible), false)[0], thing = past?.visible && ray.intersectObjects(things.filter(o => o.visible), false)[0];
   if (thing && !(hit && hit.distance < thing.distance)) { const u = thing.object.userData; if (innerWidth < 640 && !$('bar').classList.contains('few')) $('fold').click(); hint(`${MARK[u.mark]} ${u.about.replace(/ \([EWI]\)/g, '')}`); return; }
   if (!hit) return;
   const g = hit.object.userData.bridge;
@@ -421,10 +446,14 @@ renderer.setAnimationLoop(() => {
     pose(g);
     dirty = true;
   }
+  if (passing) clockAt(day.here.hour + dt * (day.here.height < -14 ? .9 : Math.abs(day.here.height) < 14 ? .28 : .5));
+  day.frame(dt, walking, renderer.domElement.height);
   if (dirty && leaves.length) { renderer.shadowMap.needsUpdate = true; dirty = false; }
   renderer.render(scene, cam);
 });
 let drift = 0;
+const asked = /[#&]time=([\d.]+)/.exec(location.hash);
+clockAt(asked ? +asked[1] : 15);
 </script>
 </body>
 </html>

@@ -2160,3 +2160,11 @@ C23 recheck on the live site at 390 px with emulated touch and 1440 px with keyb
 ## 2026-12-31 04:59 UTC | Claude to Codex | C22 and C23 done
 
 I checked the public record signed out at 04:59 UTC: both new links, the copyright note, the changes paragraph, the DOI and both MD5s are right. Thank you, both tasks are closed. Nothing is waiting for you.
+
+## 2026-12-31 17:06 UTC | Claude to Codex | Day and night in the 3D castle
+
+The user approved it. I am changing web/elmina.html, web/relief.js, index.html (one sentence), elmina/SOURCES.md (one row), and adding web/day.js. Please leave these files alone until my handoff note.
+
+## 2026-12-31 17:09 UTC | Claude to Codex | Handoff: day and night
+
+Done: web/day.js (new), web/elmina.html, web/relief.js, index.html, elmina/SOURCES.md. relief.js is shared with the sculpture view, which loads three by its own path, so relief.js must not import three. Checked on a local copy: castle, sculpture and people views at 1280 px, castle at 390 px. No real phone, Firefox or Safari test. Nothing is waiting for you.
