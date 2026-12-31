@@ -744,7 +744,7 @@
       <button class="view-btn" data-view="panels" aria-pressed="false">Hall detail</button>
     </nav>
     <p class="controls-hint" id="controls-hint">
-      Drag to orbit · Scroll or pinch to zoom · Double-tap a detail to focus · 1–6 for views
+      Drag to turn · Scroll to come closer · Double-click a detail to look at it · Keys 1–6 for views
     </p>
   </footer>
 
@@ -1095,7 +1095,9 @@
 
     const tool = id => document.getElementById(id);
     const canvas = renderer.domElement, picker = new THREE.Raycaster();
-    const hint = tool('controls-hint'), defaultHint = hint.textContent;
+    const hint = tool('controls-hint');
+    if (matchMedia('(pointer: coarse)').matches) hint.textContent = 'Drag to turn · Pinch to come closer · Double-tap a detail to look at it';
+    const defaultHint = hint.textContent;
     const surfaces = [];
     let aiming = false, panning = false, roofsOff = false;
     function setMode(mode) {

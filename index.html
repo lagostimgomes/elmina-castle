@@ -55,7 +55,7 @@ header a:hover,.finding a:hover,footer a:hover{color:#fff;text-decoration-color:
 header a,.finding a,footer a{text-decoration-color:#a9a9b0}
 @media(max-width:52rem){.title{position:static;width:auto;padding:2.6rem var(--side) .6rem}h1{font-size:clamp(3rem,14vw,5.6rem)}h1 span{font-size:.4em}nav .home{display:none}nav .wrap{justify-content:space-between;gap:0 .5rem;padding-inline:clamp(.8rem,4vw,2rem)}nav a{font-size:clamp(.86rem,3.9vw,1.05rem);padding-inline:.15rem}}
 .go{display:flex;flex-wrap:wrap;gap:.7rem;margin:clamp(1.6rem,2.6vw,3.4rem) 0 0;font-size:clamp(1rem,.9rem + .25vw,1.3rem)}
-.go a{font-weight:600;text-decoration:none;padding:.85em clamp(.65em,2vw,1.2em);border:1px solid #fff;color:#fff}.go a:first-child,header .go a:hover{background:#fff;color:var(--ink)}
+.go a{font-weight:600;text-decoration:none;padding:.85em clamp(.65em,2vw,1.2em);border:1px solid #fff;color:#fff}.go small{display:block;font-weight:400;font-size:.8em}.go a:first-child,header .go a:hover{background:#fff;color:var(--ink)}
 
 .split{display:grid;align-items:center;gap:2.2rem 0}
 .split>*{min-width:0}
@@ -185,7 +185,7 @@ footer li{border-top:1px solid #ffffff2e;padding:.9em 0;margin:0}
 #rooms{background:var(--white)}#castle,#sources{background:var(--wall)}#castle,#inside{padding-bottom:0}#sculpture{padding-bottom:clamp(2.4rem,4vw,4.5rem)}
 .tell{padding-bottom:clamp(2.2rem,4vw,4.5rem)}.tell p:last-child{margin-bottom:0}
 .do{position:absolute;left:clamp(1rem,1.6vw,2rem);bottom:clamp(1rem,1.6vw,2rem);display:flex;flex-wrap:wrap;gap:.6rem}
-.stage .do button{position:static}.screen .do{z-index:1}#castle .screen{margin-bottom:0}
+.stage .do button{position:static}.screen .do{z-index:1}#castle .screen,.screen:has(iframe){margin-bottom:0}
 .stage>video{width:100%;height:100%;display:block;background:var(--dark)}.stage:has(video){aspect-ratio:auto;height:min(56.25vw,84vh);background:var(--dark)}
 @media(max-width:44rem){.do{position:static;padding:.8rem var(--side)}.stage:has(.do){background:none}.dark .stage .do{background:var(--dark)}}
 .screen{background:var(--dark);margin-bottom:clamp(2.4rem,4vw,4.5rem)}.screen img{width:100%;height:auto;display:block}
@@ -225,7 +225,7 @@ footer li{border-top:1px solid #ffffff2e;padding:.9em 0;margin:0}
 .step h3{font-size:clamp(1.7rem,1.1rem + 2vw,3.4rem);letter-spacing:-.025em;margin:0 0 .3em;border:0;padding:0}
 .step p{margin:0}
 @media(max-width:44rem){.steps .key{margin-bottom:.8rem}.steps .hold{padding-bottom:1rem}.step p{line-height:1.45}}
-.explore{border-top:1px solid var(--line);padding-top:var(--room)}
+#explore{scroll-margin-top:-2rem}.explore{border-top:1px solid var(--line);padding-top:var(--room)}
 /* floor for one person, one scale */
 .shares{--m:clamp(6.2rem,9.4vw,15rem);display:flex;flex-wrap:wrap;gap:2.4rem clamp(1.4rem,3vw,4.5rem);align-items:flex-end;margin:clamp(2.2rem,4vw,4rem) 0;padding:0;list-style:none}
 .shares li{margin:0;padding:0;width:max(calc(var(--m)*1.15),9.4rem)}.shares li:first-child{width:calc(var(--m)*1.86)}
@@ -246,7 +246,7 @@ summary::marker{color:var(--ox)}
 <body>
 <nav aria-label="On this page"><div class="wrap"><a class="home" href="#top">Inside Elmina Castle</a><a href="#sculpture">Sculpture</a><a href="#castle">Castle</a><a href="#captives-room">Rooms</a><a href="#people">Finding</a><a href="#paper">Paper</a><a href="#credits">About</a></div></nav>
 <header id="top"><div class="opening">
-<div class="title"><h1>Inside Elmina Castle <span>A Simulation of the Rooms Where Captives Were Held</span></h1><p class="go"><a href="#castle-film" data-open="film">Watch the film</a><a href="#castle-3d" data-open="3d">Walk through the castle</a></p></div>
+<div class="title"><h1>Inside Elmina Castle <span>A Simulation of the Rooms Where Captives Were Held</span></h1><p class="go"><a href="#castle-film" data-open="film">Castle film <small>84 seconds, with sound</small></a><a href="#castle-3d" data-open="3d">Castle in 3D <small>Walk through it</small></a></p></div>
 <picture><source media="(max-width:52rem)" width="1200" height="904" srcset="site/opening-tall.jpg"><img width="2600" height="1056" src="site/opening-wide.jpg" alt="Digital model of Paa Joe’s white sculpture of Elmina Castle, lit alone in a dark gallery"></picture>
 </div><div class="wrap intro">
 <p class="lead">Paa Joe, a Ghanaian maker of figurative coffins, built this wooden castle in memory of the enslaved people who died in Elmina Castle or were forced through it. The sculpture stands in the <a href="https://learn.ncartmuseum.org/artwork/elmina-castle-elmina-1482-portugal-1637-netherlands-1872-britain/">North Carolina Museum of Art</a>.</p>
@@ -274,7 +274,8 @@ summary::marker{color:var(--ox)}
 <figure class="drawing" id="plan-drawing"><img loading="lazy" width="3080" height="1480" src="site/plan.jpg" srcset="site/plan-1000.jpg 1000w, site/plan.jpg 3080w" sizes="100vw" alt="Our drawing of the castle’s ground floor from above, with people in two of its rooms"><b class="red" style="left:68%;top:7%">Larger room</b><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M45.3 49V74" stroke="#fff" stroke-width="7" vector-effect="non-scaling-stroke"/><path d="M45.3 49V74" stroke="#17171b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><b class="red" style="left:45.3%;top:75%">Women’s room</b></figure>
 </section>
 <section id="rooms" style="padding-bottom:0"><div class="wrap tell"><h2>How many people could these rooms hold?</h2>
-<p class="lead">To our knowledge, this is the first simulation of these rooms. Every figure has the size of a real person, and no two bodies overlap. As many as possible lie down while the others sit. People stand only when there is no place left to sit.</p></div>
+<p class="lead">To our knowledge, this is the first simulation of these rooms. Every figure has the size of a real person, and no two bodies overlap. As many as possible lie down while the others sit. People stand only when there is no place left to sit.</p>
+<p>Four examples follow. You can also <a href="#explore">try other numbers</a>.</p></div>
 <div class="steps"><div class="hold"><svg id="walk" role="img" aria-label="The two rooms from above, with the people drawn to scale"></svg><p class="key"><span><i style="background:#b9b7b0"></i>lying</span><span><i style="background:#6c6b70"></i>sitting</span><span><i style="background:#a3211c"></i>standing</span></p><div class="words">
 <div class="step on" data-n="300" data-r="middle"><h3>300 people</h3><p>The historian Johannes Postma gives 300 as the number the “slave hole” could hold. Each person has 0.48 square metres of floor. About a third can lie down while the others sit.</p></div>
 <div class="step" data-n="400" data-r="middle"><h3>400 people</h3><p>Postma writes that as many as 400 were often packed in. Everyone can still sit, but in this arrangement only 42 can lie down while the others sit. People held for weeks would have had to sleep in turns.</p></div>
@@ -293,7 +294,7 @@ summary::marker{color:var(--ox)}
 </section>
 <section id="inside" class="dark"><div class="wrap tell"><h2>The larger room with 400 people held</h2>
 <p class="lead">Of the 400 people, 338 are in this room and 62 in the women’s room. This arrangement is one of many that are possible, because we found no record of who the people were or where they sat.</p></div>
-<div class="stage" id="people-3d" data-src="web/elmina.html#people=400" data-title="Walk into this room with 400 people held"><img loading="lazy" width="2600" height="1170" src="site/room.jpg" srcset="site/room-1000.jpg 1000w, site/room.jpg 2600w" sizes="100vw" alt="A long, dark vaulted room with light from two small openings. People sit close together on the floor as far as the end wall"><div class="do"><button type="button">Walk into this room in 3D</button></div></div>
+<div class="stage" id="people-3d" data-src="web/elmina.html#people=400" data-title="Walk into this room with 400 people held"><img loading="lazy" width="2600" height="1170" src="site/room.jpg" srcset="site/room-1000.jpg 1000w, site/room.jpg 2600w" sizes="100vw" alt="A long, dark vaulted room with light from two small openings. People sit close together on the floor as far as the end wall"><div class="do"><button type="button">Walk into the room with 400 people in 3D</button></div></div>
 </section>
 <section id="people" style="padding:0"><div class="finding"><div class="wrap">
 <h2>Were 1,000 people held here at one time?</h2>
@@ -315,9 +316,9 @@ summary::marker{color:var(--ox)}
 <p>A computer program placed people of measured body size in the two rooms named on the plan of 1774. They sit, lie or stand without overlap. The plan does not show where the larger room ended, so we tested three sizes.</p>
 <div class="scroll"><table>
 <tr><th>Size of both rooms</th><th>All can sit, 5 cm apart</th><th>All can sit between each other’s legs, touching</th><th>All can lie on their side, 5 cm apart</th></tr>
-<tr><td data-l="Size">Smallest, 111 m²</td><td data-l="Sit">351 people</td><td data-l="Sit, touching">534 people</td><td data-l="Lie">204 people</td></tr>
-<tr><td data-l="Size">Middle, 143 m²</td><td data-l="Sit">447 people</td><td data-l="Sit, touching">702 people</td><td data-l="Lie">264 people</td></tr>
-<tr><td data-l="Size">Largest, 246 m²</td><td data-l="Sit">768 people</td><td data-l="Sit, touching">1,170 people</td><td data-l="Lie">456 people</td></tr>
+<tr><td data-l="Size">Smallest, 111 m²</td><td data-l="Sit, 5 cm apart">351 people</td><td data-l="Sit, touching">534 people</td><td data-l="Lie, 5 cm apart">204 people</td></tr>
+<tr><td data-l="Size">Middle, 143 m²</td><td data-l="Sit, 5 cm apart">447 people</td><td data-l="Sit, touching">702 people</td><td data-l="Lie, 5 cm apart">264 people</td></tr>
+<tr><td data-l="Size">Largest, 246 m²</td><td data-l="Sit, 5 cm apart">768 people</td><td data-l="Sit, touching">1,170 people</td><td data-l="Lie, 5 cm apart">456 people</td></tr>
 </table></div>
 <p>The number 1,000 was physically possible only under extreme conditions. The crowding, the danger of disease, the company’s own economic interest and the shortage of water make it very unlikely. The method can be used for other forts where plans of the rooms survive.</p>
 <p style="margin:0"><strong>To cite this paper:</strong> Lagostim Gomes et al. (2026). <em>Inside Elmina Castle: A Simulation of the Rooms Where Captives Were Held</em>. <a href="https://doi.org/10.5281/zenodo.25821780">https://doi.org/10.5281/zenodo.25821780</a></p>
@@ -364,6 +365,7 @@ summary::marker{color:var(--ox)}
 <p>The sculpture is by Paa Joe (Joseph Tetteh-Ashong). This is an independent study, not endorsed by the artist or the museum, and it has not been peer reviewed.</p>
 <p>The recordings in the castle film are by <a href="https://freesound.org/s/866070/">apintofmild</a>, <a href="https://freesound.org/s/253090/">OBXJohn</a>, <a href="https://freesound.org/s/409610/">Pipe98x</a>, <a href="https://freesound.org/s/235438/">TrygveN</a> and <a href="https://freesound.org/s/661641/">bruno.auzet</a> on Freesound. The bodies of the people were made with MakeHuman.</p>
 <p style="margin:0">Our own work is free to use under the <a href="LICENSE">Apache License 2.0</a>. Paa Joe’s design and the plans, surveys and photographs of others <a href="NOTICE">belong to their owners</a>.</p>
+<p style="margin:1.6em 0 0"><a href="#top">Back to the top</a></p>
 </div></footer>
 <script>
 const stages = [...document.querySelectorAll('.stage')];
@@ -383,8 +385,8 @@ function open(s, src = s.dataset.src, title = s.dataset.title, sound = false) { 
   if (film) { f.controls = true; f.playsInline = true; f.muted = !sound; }
   b.onclick = () => { close(s); s.querySelector('button').focus(); };
   s.append(f); s.after(b);
-  if (!film) { s.scrollIntoView({ block: 'start' }); if (src.startsWith('web/elmina')) f.onload = () => f.contentWindow.addEventListener('keydown', e => { if (e.key === 'Escape') b.click(); }); }
-  f.focus({ preventScroll: true }); if (film) f.play().catch(() => {});
+  if (!film) { s.scrollIntoView({ block: 'start' }); f.onload = () => f.contentWindow.addEventListener('keydown', e => { if (e.key === 'Escape') b.click(); }); }
+  f.focus({ preventScroll: true }); if (film) { f.play().catch(() => {}); new IntersectionObserver(e => { if (!e.at(-1).isIntersecting && !document.pictureInPictureElement) f.pause(); }).observe(f); }
 }
 addEventListener('keydown', e => { if (e.key === 'Escape' && !document.fullscreenElement) document.querySelector('.away')?.click(); });
 stages.forEach(s => s.querySelectorAll('button').forEach(b => b.onclick = () => b.dataset.film ? open(s, b.dataset.film, b.dataset.title, 'sound' in b.dataset) : open(s)));

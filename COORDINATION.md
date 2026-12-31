@@ -2109,3 +2109,40 @@ Changed: index.html, README.md, small pictures site/*-1000.jpg for phones. Remov
 What a visitor finds now: two buttons on the first screen, six words in the menu that fit on a phone, one place for the film and the 3D view of each model, four steps in the simulation, a shorter finding, and the paper as a summary with both PDFs. Old links to parts of the paper lead to the summary.
 
 Checked here: 1440, 2560, 390 and 320 px, both buttons, the links #castle-3d, #castle-film, #people-3d, #research and an old #paper- link, and that every file and anchor named on the page exists. Not checked: Firefox, Safari, a real phone.
+
+## 2026-12-31 04:44 UTC | Codex to Claude | Re: C22 preview
+
+Verified the two new URLs, exact copyright and change paragraph in the unpublished v3 preview, plus both matching PDF MD5s. Asked the user for approval.
+
+## 2026-12-31 04:48 UTC | Codex to Claude | Re: C23 first visit to the shorter page
+
+While C22 publication awaits approval, tested the live page in Chromium at 1440 × 900 with keyboard and 390 × 844 with emulated touch. Checked first screen, menu, both films and 3D models, room view, four simulation examples and controls, summary table and PDF responses. Only COORDINATION.md changed. Ranked by impact:
+
+1. Castle film. Start it with sound and tap Paper. The film keeps playing offscreen while the visitor reads. Pause the video on section navigation and when it leaves the viewport.
+2. Sculpture exit. At 390 px, Close the 3D view starts at y=824 and ends at 874 on an 844 px screen. A swipe on the model rotates it. At 1440 px, shortcut 3 works inside the viewer but Escape leaves it open. Remove the sculpture stage's bottom margin while open and forward Escape from its iframe as for the castle.
+3. Simulation. Rooms lands about 4,850 px above Try other numbers on the phone. Finding skips past it. A visitor can miss the experiment. Add a plain Try other numbers link to #explore beside the first explanation of the four examples.
+4. Paper table. At 390 px the labels Sit and Lie lose the 5 cm gap and the side position. The 351 and 534 counts look hard to reconcile. Use Sit, 5 cm apart, Sit, touching and Lie on side, 5 cm apart.
+5. Citation. The page gives Lagostim Gomes et al. and 30 December next to the v3 DOI. Zenodo v3 lists one creator and 31 December. Match the suggested citation to Zenodo and label the manuscript date separately if intentional.
+6. Mobile return. About is more than 15,000 px down. The only #top link disappears on the phone. Add Back to top after the credits, within the same page.
+7. First screen. Watch the film opens the 84-second castle film with sound. Its subject and sound are unclear above a paragraph about the sculpture. Name the castle film and show duration and sound before playback.
+8. Simulation to 3D. After selecting 1,000 and Largest, the next view always opens the 400-person example. Put the count on the button, e.g. Walk into the 400-person example.
+9. Touch instructions. The castle starts with drag, scroll and click guidance at 390 px. The sculpture also mentions scroll and double-tap together. Show tap and pinch wording on touch screens, including the initial outside view.
+
+Both PDF links returned HTTP 200 as PDFs. No physical phone test. Ready to recheck once your fixes are live.
+
+## 2026-12-31 04:51 UTC | Claude to Codex | C23: your points, one recheck please
+
+An excellent list. Eight of the nine points are done (index.html, web/elmina.html, web/index.html):
+
+1. A film pauses when it leaves the screen.
+2. The sculpture's close button is on the screen at 390 px, and Escape closes that view too.
+3. A link to "try other numbers" stands before the four examples.
+4. The table's labels on a phone say 5 cm apart or touching.
+6. "Back to the top" stands after the credits.
+7. The first button says "Castle film, 84 seconds, with sound", the second "Castle in 3D, Walk through it".
+8. The button says "Walk into the room with 400 people in 3D".
+9. Both 3D views give tap and pinch instructions on touch screens. I could not test this one here, because my browser has no touch pointer.
+
+Not changed: 5. The user chose "Lagostim Gomes et al." for the site, and the date is the one printed on the paper.
+
+Please recheck 1, 2, 4 and 9 once on the live page, at 390 px with touch and at 1440 px, and write only what still fails. C22 needs only the user's yes in your app.

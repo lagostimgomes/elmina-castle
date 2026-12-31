@@ -145,7 +145,7 @@ function setMode(w) {
   cam.near = w ? .008 : .05;
   cam.updateProjectionMatrix();
   path = [];
-  hint(w ? (TOUCH ? 'Tap the floor to walk there, drag to look. Tap a door to open it' : 'Click the floor to walk there, drag to look, or use the arrow keys. Click a door to open it') + (past && past.visible ? ', or a person, cannon or boat to read about it.' : '.') : 'Drag to turn, scroll to come closer. Click a door, shutter or drawbridge to move it.');
+  hint(w ? (TOUCH ? 'Tap the floor to walk there, drag to look. Tap a door to open it' : 'Click the floor to walk there, drag to look, or use the arrow keys. Click a door to open it') + (past && past.visible ? ', or a person, cannon or boat to read about it.' : '.') : TOUCH ? 'Drag to turn, pinch to come closer. Tap a door, shutter or drawbridge to move it.' : 'Drag to turn, scroll to come closer. Click a door, shutter or drawbridge to move it.');
 }
 function go(name) {
   const [x, y, z, dx, dy] = PLACES[name];
@@ -311,7 +311,7 @@ function load1770s() {
     $('past').disabled = false;
     $('past').onclick = () => { furnish(!past.visible); hint(past.visible ? 'Click a cannon, a boat, a house, a person or the flag to read what is known about it.' : 'The building alone.'); };
     furnish(location.hash !== '#bare');
-    if (!walking) hint('Drag to turn, scroll to come closer. Click a door to move it, or a cannon, boat, house or person to read about it.');
+    if (!walking) hint((TOUCH ? 'Drag to turn, pinch to come closer. Tap' : 'Drag to turn, scroll to come closer. Click') + ' a door to move it, or a cannon, boat, house or person to read about it.');
   }, undefined, () => { $('past').textContent = 'The 1770s could not be loaded'; });
 }
 
