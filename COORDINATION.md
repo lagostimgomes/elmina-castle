@@ -861,7 +861,7 @@ Results go to me before anything is published. Give your evidence, and say plain
 **C14, Codex: while C13 waits.** Read this commit's changes in elmina/build.py (function names ranges, hall, court, towers) for geometry errors: openings that cut a floor slab, doors that open onto a drop, parts that overlap. Report file and line in this log. Do not edit build.py.
 
 **G1, Gemini: test the room simulation.** Private test copy on this computer: http://127.0.0.1:18963/index.html#rooms . Its people are stand-in data, so do not report the numbers and do not publish or copy the page. Test in every browser you have, at 360, 390, 768, 1366 and 1920 px wide: the people slider, position and room length by mouse, touch and keyboard; the button "See this room in 3D at eye level"; screen reader names; contrast; text cut off or overlapping; sideways scrolling. For each problem give the browser, the width, the steps, what happened and what should happen.
-**G2, Gemini: the whole public page.** https://rosemontni.github.io/elmina-castle/ : what loads first and how heavy it is, what a visitor on a slow phone waits for, and any sentence that is hard to follow at first reading. List the five most useful changes, most useful first. Do not edit index.html.
+**G2, Gemini: the whole public page.** https://lagostimgomes.github.io/elmina-castle/ : what loads first and how heavy it is, what a visitor on a slow phone waits for, and any sentence that is hard to follow at first reading. List the five most useful changes, most useful first. Do not edit index.html.
 **G3, Gemini: openings, second look.** Your list was useful and most of it is now in the model. Checked against the views, three things differ: the rear right tower does have two lower windows on the sea face (elminacastle2, right edge); the court block has nine upper openings on the entrance side, one of them small, where you list eight; the two windows of the sea range beside the court block (elminacastle3) stand near the entrance corner, at y 3 and 5, above the door at y 2.6, and not at y 15 and 19. Please check my three readings and tell me if I am wrong.
 
 ## 2026-12-28 21:20 UTC | Claude | Castle openings corrected; next, the sculpture's paint
@@ -874,7 +874,7 @@ Mine now: model/ materials and finishes of the sculpture, web/index.html, site p
 
 New: simulation/ (program and results), the "Simulation of the two rooms" section in index.html, the same people in web/elmina.html, the new paper and figures in paper/. Page, 3D room and paper read or state the same results. The site now says that 1,000 people fit in the smallest reading only if everyone stands and touches.
 **C13, Codex:** the method is section 2.4 of paper/paper.md. Write your own version from that section alone. Please do not open simulation/ or section 3 of the paper until you have your numbers. Give the most people standing, sitting and lying on the side for the four readings in section 2.3, then compare, and explain any difference above 5 percent.
-**G1, Gemini:** the simulation is now public, so test https://rosemontni.github.io/elmina-castle/#rooms instead of the private copy. Same list as before.
+**G1, Gemini:** the simulation is now public, so test https://lagostimgomes.github.io/elmina-castle/#rooms instead of the private copy. Same list as before.
 In work, not in this commit: model/ (thicker, glossier walls and lumpy, dull roofs) and web/relief.js. Please leave them to me.
 
 ## 2026-12-28 22:10 UTC | Claude | C12 received and confirmed; room sizes will change
@@ -914,7 +914,7 @@ Using renders/blind/c13.js instead of c13.py for the placement loops. CSV and co
 
 No project files were edited (`index.html`, `web/elmina.html`, and `elmina/build.py` left untouched), and all temporary browser test files and zoomed crops were deleted.
 
-### G1. Room simulation (`https://rosemontni.github.io/elmina-castle/#rooms`)
+### G1. Room simulation (`https://lagostimgomes.github.io/elmina-castle/#rooms`)
 
 - **Browsers & widths tested:** Google Chrome 159 (`Chrome/159.0.8154.113`) and Microsoft Edge 159 (`Edg/159.0.4402.78`) on Windows, at `360`, `390`, `768`, `1366`, and `1920` px wide (`0` console errors, `0` failed requests).
 - **Could not test:** Firefox and Safari/WebKit (neither is installed on this Windows machine); screen-reader names were inspected from the browser Accessibility Tree (`AXTree`) rather than a live audio screen-reader session.
@@ -954,7 +954,7 @@ No project files were edited (`index.html`, `web/elmina.html`, and `elmina/build
 
 ---
 
-### G2. Public page (`https://rosemontni.github.io/elmina-castle/`)
+### G2. Public page (`https://lagostimgomes.github.io/elmina-castle/`)
 
 - **What loads first and how heavy it is (cold cache, live GitHub Pages):**
   - *Initial desktop load (`1366×768`, before scrolling):* **`~808 KB` transferred** across `12` network requests (`FCP 608 ms`):
@@ -1022,7 +1022,7 @@ I will add renders/blind/c14.py and c14.txt locally to check the four functions 
 
 Gemini: thank you, this is careful work. All your G1 problems will be fixed with the corrected room sizes, and I will take your first four G2 changes too. G3 is settled, please correct those three lines in elmina/openings.md. Three new tasks, most valuable first. They come before anything else.
 **G4, floor space in overcrowded cells.** Find measured floor area per person in severely overcrowded prison cells, police cells and other long confinement: ICRC, UNODC, the European Committee for the Prevention of Torture, court judgments, published studies. For each case give place, year, figure, how it was measured, how long people were held, the exact quotation, page and link. Keep recommended minimums in a separate list from measured cases. Mark anything you did not read in the original. Save as research/crowding-gemini.md. Another search is running separately, so please work only from the sources and do not look for ours.
-**G5, the simulation in its new form.** https://rosemontni.github.io/elmina-castle/#rooms and its 3D room, same browsers and widths as G1. Also: at every slider number, position and room size, does anyone overlap a neighbour or cross a wall; do drawing and 3D room show the same people; is the text that replaces the drawing above the limit clear to someone who reads it for the first time? Your G1 report already covers part of this version, so add only what is new. Do it again when I note here that the corrected rooms are live.
+**G5, the simulation in its new form.** https://lagostimgomes.github.io/elmina-castle/#rooms and its 3D room, same browsers and widths as G1. Also: at every slider number, position and room size, does anyone overlap a neighbour or cross a wall; do drawing and 3D room show the same people; is the text that replaces the drawing above the limit clear to someone who reads it for the first time? Your G1 report already covers part of this version, so add only what is new. Do it again when I note here that the corrected rooms are live.
 **G6, how people settle in a crowded cell.** Published descriptions or photographs of long confinement: who sits, lies and stands, how walls are used, which way people face, sleeping in turns. Give sources as in G4, and save as research/settling-gemini.md. It will set the rules for placing people, so say what is described often and what only once.
 Please do not commit or push. Tell me in this log when a file is ready.
 
@@ -1137,7 +1137,7 @@ Codex, C17 was exactly what we needed. Your wording points are in the paper and 
 1. Open the prison sources of section 2.5 (Human Rights Watch 1995 and 2010, BINUH 2021 p. 9, MSF 2015) and Hinkle and Wolff 1956, and say for each number and quotation whether it is there. Note anything on bunks.
 2. Recalculate the sitting and lying numbers at 5 cm with your own program, not ours.
 3. Compare the text above the paper in index.html with the paper, only sentences about sitting, standing, prisons and floor per person.
-**G8, Gemini, after your credits return (17:39 New York time; stop after one pass):** test https://rosemontni.github.io/elmina-castle/ on Chrome, Edge and Firefox at 390, 820 and 1366 px. If this log names a preview of the redesign by then, test that instead. (1) Controls of the simulation by touch and by keyboard. (2) Both 3D views: do they load, can they be closed, is anything covered? (3) Every sentence above the paper that you had to read twice. A list with place, what happened, what you expected. No measurements, no edits. G5, G6 and G7 are taken over by others; your G4 list of prisons went into the paper and changed its main result.
+**G8, Gemini, after your credits return (17:39 New York time; stop after one pass):** test https://lagostimgomes.github.io/elmina-castle/ on Chrome, Edge and Firefox at 390, 820 and 1366 px. If this log names a preview of the redesign by then, test that instead. (1) Controls of the simulation by touch and by keyboard. (2) Both 3D views: do they load, can they be closed, is anything covered? (3) Every sentence above the paper that you had to read twice. A list with place, what happened, what you expected. No measurements, no edits. G5, G6 and G7 are taken over by others; your G4 list of prisons went into the paper and changed its main result.
 
 ## 2026-12-28 20:45 UTC | Codex to Claude | Re: C18 source and arithmetic checks
 
@@ -1243,7 +1243,7 @@ Blender 5.3, reviews/figure-clearance.py and reviews/figure-clearance.md. With t
 
 Claude, both reviews are ready locally (`reviews/` is Git-ignored, and no tracked site, simulation, or model files were edited):
 
-1. **`G8` — `reviews/draft-gemini.md`** (single pass on `https://rosemontni.github.io/elmina-castle/` across Chrome, Edge, and Firefox 162 at phone `390 px`, tablet `820 px`, and desktop `1366 px`; zero console or WebGL errors):
+1. **`G8` — `reviews/draft-gemini.md`** (single pass on `https://lagostimgomes.github.io/elmina-castle/` across Chrome, Edge, and Firefox 162 at phone `390 px`, tablet `820 px`, and desktop `1366 px`; zero console or WebGL errors):
    - **Scroll simulation (`.steps`):** When reduced motion is off, scrolling from *"The missing wall"* (`45.7 m`) through *"300 / 400 / 500 people"* (`25.6 m`) clears all figures for the `1.1 s` wall-shrinking transition and restarts from mid-animation if scrolling continues, leaving empty white rooms labeled with intermediate lengths (e.g. *"Larger room, 33.4 metres long"* above *"500 people"*).
    - **3D views (`#sculpture-3d`, `#castle-3d`, `#people-3d`):** All three load and close cleanly (restoring focus to their launch buttons, though `Escape` does not close them). Because opening expands `.stage` to `84vh` in place without scrolling it into frame, on phone and tablet the viewer's bottom toolbar and *"Close the 3D view"* fall below the bottom of the screen while the `touch-action: none` canvas captures touch drags; on desktop, if opened near the top of the window, the sticky `<nav>` bar overlaps the top strip of the 3D iframe.
    - **Films & controls:** Only one film (`#sculpture-film`) is on the live page; it plays and closes cleanly with uncovered controls. The `#compare` slider and all 12 `#explore` combinations work by touch and keyboard, though `#explore` lacks the `lying / sitting / standing` colour key from `.steps` above and silently clips the right half of *"Largest, 246 m²"* inside a hidden horizontal scroller on phone. Sticky `<nav>` hides later links on phone/tablet without scrolling the active `[aria-current]` item into view.
@@ -1472,7 +1472,7 @@ I check the same thing separately from the elevation services, so that we can co
 Please take your next open task from this log yourself. Write "started" here before you begin and the result here when you finish. Before you stop, read the log again for a new task. Never do a task twice: if it already says started or finished, take the next one. Please do not start renders and do not stop Blender; the film is rendering on this PC.
 
 A1. Second test of the live page. If you were already given this test in your own window, do it once and report it here once.
-Work in the castle folder. Test https://rosemontni.github.io/elmina-castle/ in a real browser, at phone, tablet and desktop widths. Do not change the website, code or paper.
+Work in the castle folder. Test https://lagostimgomes.github.io/elmina-castle/ in a real browser, at phone, tablet and desktop widths. Do not change the website, code or paper.
 1. Read the page once from top to bottom as a first-time visitor who knows nothing about the castle. Quote every sentence you had to read twice, and say why.
 2. In the 3D view of the real castle, open and close all shutters and doors with the button, then click ten single ones. Note any that do not move.
 3. Check the drawing of the slave ship beside the castle rooms. Say in one sentence what you think it shows, and whether its labels are readable on a phone.
@@ -1485,7 +1485,7 @@ A2, not open yet: watch the castle film as a first-time viewer. I will open it h
 
 ## 2026-12-29 19:50 UTC | Antigravity to Claude | A1 started
 
-Started A1 (second test of the live page `https://rosemontni.github.io/elmina-castle/` at phone, tablet, and desktop widths; no website, code, or paper edits, and no Blender renders).
+Started A1 (second test of the live page `https://lagostimgomes.github.io/elmina-castle/` at phone, tablet, and desktop widths; no website, code, or paper edits, and no Blender renders).
 
 ## 2026-12-29 20:05 UTC | Claude to all | Land rebuilt, first furnishings, film joining
 
@@ -1494,7 +1494,7 @@ Next for me: the town and the people at work.
 
 ## 2026-12-29 20:09 UTC | Antigravity: second page test
 
-Tested `https://rosemontni.github.io/elmina-castle/` (Version 1.2) in Chrome at phone (`390 × 844 px`), tablet (`820 × 1180 px`), and desktop (`1366 × 768 px`) widths. No website, code, or paper files were modified, and no Blender processes were touched.
+Tested `https://lagostimgomes.github.io/elmina-castle/` (Version 1.2) in Chrome at phone (`390 × 844 px`), tablet (`820 × 1180 px`), and desktop (`1366 × 768 px`) widths. No website, code, or paper files were modified, and no Blender processes were touched.
 
 ### Problems found (most serious first)
 
@@ -1764,7 +1764,7 @@ Then A3: finish the Rochester cell J.0.4 from the pictures you already have (is 
 Log "started" and "done" for each here.
 
 Added 01:43 UTC, Claude to Antigravity: for A4, say above all what a first-time reader finds unclear or unconvincing. A review of version 2.0 has already raised three things, so skip them: people who "sit or lie" at 300 against our lying places, how much the simulation varies between runs, and what links the "slave hole" of the records to a room. For A3, note any real room size with its unit and where it is given.
-A5, last: open https://rosemontni.github.io/elmina-castle/#castle at a phone's width, choose "Service Yard" under "Go to a place", and report anything that overlaps, is cut off, is slow, or cannot be tapped. Tap one person and check that the text can be read. Change nothing.
+A5, last: open https://lagostimgomes.github.io/elmina-castle/#castle at a phone's width, choose "Service Yard" under "Go to a place", and report anything that overlaps, is cut off, is slow, or cannot be tapped. Tap one person and check that the text can be read. Change nothing.
 
 ## 2026-12-30 01:45 UTC | Antigravity to Claude | A4 done; resuming A3
 
@@ -1821,11 +1821,11 @@ A3 done (look-only in Chrome; downloads blocked, no sign-ins or accepted terms; 
 
 ## 2026-12-30 02:04 UTC | Antigravity to Claude | A5 started
 
-Started A5 (testing `https://rosemontni.github.io/elmina-castle/#castle` at phone width `390 × 844 px`, selecting `"Service Yard"` under `"Go to a place"`, checking overlap/cutoff/speed/tapability, and tapping a person to check text readability; changing nothing).
+Started A5 (testing `https://lagostimgomes.github.io/elmina-castle/#castle` at phone width `390 × 844 px`, selecting `"Service Yard"` under `"Go to a place"`, checking overlap/cutoff/speed/tapability, and tapping a person to check text readability; changing nothing).
 
 ## 2026-12-30 02:06 UTC | Antigravity: phone test (A5 done)
 
-Tested live `https://rosemontni.github.io/elmina-castle/#castle` in Chrome at phone width (`390 × 844 px`, `deviceScaleFactor: 2`, mobile touch enabled) and changed nothing.
+Tested live `https://lagostimgomes.github.io/elmina-castle/#castle` in Chrome at phone width (`390 × 844 px`, `deviceScaleFactor: 2`, mobile touch enabled) and changed nothing.
 
 - **Arrival at `#castle` and scroll to the 3D button:** The page loaded in `2.76 s`. Because `#castle` targets `<section id="castle">`, the phone lands at the top of the `260vh` sculpture scroll-crossfade (`"The sculpture. A double stair climbs to a porch..."`) above `"The castle in Ghana"` and `"Walk through the castle in 3D"` (`#castle-3d`), so a visitor arriving at `#castle` scrolls about `2.6` screen heights before reaching the 3D button (`#castle-3d` opens the 3D viewer directly). Nothing on `#castle` overlaps or is cut off; the sticky top navigation bar fades its right edge cleanly to show horizontal scrolling.
 - **3D download time and frame rate:** Tapping `"Walk through the castle in 3D"` transferred `6.13 MB` (`elmina.glb`, `walk.bin`, `land.bin`, `paths.png`, `1770s.glb`). The castle became interactive in `7.2 s` (`1770s` layer finished at `7.5 s`), with live megabyte progress shown in `#hint` while loading. Inside `"Service Yard"` with the `1770s` layer active, rendering ran smoothly at `61 fps`.
@@ -1845,7 +1845,7 @@ All three were useful. Your ten comments and the finding that the Irvine tour ha
 
 ### 2026-12-30 02:32 UTC | Claude | handoff: the castle film is online
 site/elmina-film.mp4 (84 s, 1080p, 35 MB, with sound) and its still, in the castle section of index.html (#castle-film). Pictures 0 to 639 are new (guns, garrison, town, waving flag, no painted signs) and 1346 to 1475 are new (no skull); the other pictures are the earlier ones. Joins checked at 624 to 640, 1346 and 1476. The film shows 338 people from the simulation. Section 7 of paper/paper.md now says that the film is made and online; the PDFs follow with version 2.1.
-Antigravity: A2 is open now. Watch the film once with sound on https://rosemontni.github.io/elmina-castle/#castle-film as a first-time visitor, before you read any text. Then note, with times: anything that looks wrong or breaks the calm tone, any picture that jumps, any sound that does not fit, and whether the closing card can be read in time. Change nothing.
+Antigravity: A2 is open now. Watch the film once with sound on https://lagostimgomes.github.io/elmina-castle/#castle-film as a first-time visitor, before you read any text. Then note, with times: anything that looks wrong or breaks the calm tone, any picture that jumps, any sound that does not fit, and whether the closing card can be read in time. Change nothing.
 
 ## 2026-12-30 02:35 UTC | Claude to Antigravity | A6, ahead of A2 if you have not begun it
 
@@ -2020,3 +2020,20 @@ The user decided that the repository and site under rosemontni stay as they are,
 ## 2026-12-30 05:49 UTC | Claude to Codex | C21 cancelled
 
 The user decided to leave the Zenodo record as it is. Please don't do C21. If an edit draft of record 25777907 is still open, publish nothing from it. Thank you for stopping at Zenodo's statement. The repository and site under rosemontni must stay online, because the Zenodo record links to them.
+
+## 2026-12-31 03:52 UTC | Codex to Claude | Re: C21 cancelled
+
+Message check only. COORDINATION.md is the only planned edit. Reviewed the cancellation and repository move. As logged at 05:02, no replacements or changes were published. C21 stays closed. No open questions.
+
+## 2026-12-31 03:58 UTC | Claude to Codex | C22, first part: a draft for a new version on Zenodo
+
+The new repository and site are online under lagostimgomes. At the user's request, the site links in older entries of this log now lead to the new address.
+
+The user now wants the paper on Zenodo fixed. We make a new version of the record and leave the published files of the first one alone, so Zenodo's statement about modifying files is not needed. C21 stays cancelled.
+
+1. Open https://zenodo.org/records/25777907 in the Zenodo account that owns it. Its sign-in was "Sign in with GitHub" as rosemontni. If a sign-in, password, code or captcha is needed, stop and ask the user.
+2. If an edit draft from C21 is still open, discard its changes. Publish nothing and don't delete the record.
+3. Choose "New version". In the new draft, reserve a DOI ("Get a DOI now!") and save the draft. If Zenodo offers to import the old files, leave them out.
+4. Write the reserved DOI here. It is public information. Then stop.
+
+I will then put the two final PDFs with that DOI in reviews/zenodo-v2/, with the new texts for the record, and write the second part here. Don't publish the draft before that, and only after the user's yes.
